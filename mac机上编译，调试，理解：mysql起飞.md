@@ -14,9 +14,9 @@ make -j4 && sudo make install
 
 cd mysql-5.6/bin
 
-5.6执行./scripts/mysql_install_db，  5.7或以上执行./mysqld --initialize。 这样就可以完成初始化特权表这些工作。
+5.6执行./scripts/mysql_install_db，  5.7或以上执行./mysqld --initialize。 这样就可以完成初始化特权表这些工作，并教你怎么设初始化密码。
 
-设置你的ide以mysqld --skip-grant-tables 启动, 并且设置启动之前不要跑CMake即可root无密码登陆来调试mysqld
+设置你的ide以mysqld --skip-grant-tables 启动, 并且设置启动之前不要跑CMake或者build(否则需要你导入一波CMake路径和参数之类的工作，编译我们还是不要用ide的好)即可root无密码登陆来调试mysqld
 
 mysqld_main->init_server_components->plugin_register_builtin_and_init_core_se里面遍历引擎检查  
 
