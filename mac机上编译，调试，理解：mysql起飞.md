@@ -14,13 +14,14 @@ make -j4 && sudo make install
 
 cd mysql-5.6/bin
 
-./mysqld --initialize
+5.6执行./scripts/mysql_install_db，  5.7或以上执行./mysqld --initialize。 这样就可以完成初始化特权表这些工作。
 
 设置你的ide以mysqld --skip-grant-tables 启动, 并且设置启动之前不要跑CMake即可root无密码登陆来调试mysqld
 
 mysqld_main->init_server_components->plugin_register_builtin_and_init_core_se里面遍历引擎检查  
 
-`bool is_myisam= !my_strcasecmp(&my_charset_latin1, plugin->name, "MyISAM");
+`
+      bool is_myisam= !my_strcasecmp(&my_charset_latin1, plugin->name, "MyISAM");
       bool is_innodb= !my_strcasecmp(&my_charset_latin1, plugin->name, "InnoDB");
       if (!is_myisam &&
           (!is_innodb || opt_help) &&
