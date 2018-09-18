@@ -16,7 +16,7 @@ cd mysql-5.6/bin
 
 ./mysqld --initialize
 
-设置你的ide以mysqld --skip-grant-tables 启动即可root无密码登陆来调试mysqld
+设置你的ide以mysqld --skip-grant-tables 启动, 并且设置启动之前不要跑CMake即可root无密码登陆来调试mysqld
 
 mysqld_main->init_server_components->plugin_register_builtin_and_init_core_se里面遍历引擎检查  
 
