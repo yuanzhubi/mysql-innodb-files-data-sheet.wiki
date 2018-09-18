@@ -2,6 +2,7 @@
 git clone --branch mysql-5.6.16 https://github.com/mysql/mysql-server.git && cd mysql-server
 
 下载boost
+
 wget https://nchc.dl.sourceforge.net/project/boost/boost/1.59.0/boost_1_59_0.zip && unzip boost_1_59_0.zip
 
 mkdir mysql-5.6 && mkdir mysql-5.6_data
@@ -16,8 +17,9 @@ cd mysql-5.6/bin
 
 5.6执行./scripts/mysql_install_db，  5.7或以上执行./mysqld --initialize。 这样就可以完成初始化特权表这些工作，并教你怎么设初始化密码。
 
-设置你的ide以mysqld --skip-grant-tables 启动, 并且设置启动之前不要跑CMake或者build(否则需要你导入一波CMake路径和参数之类的工作，编译我们还是不要用ide的好)即可root无密码登陆来调试mysqld
+每一代mysql启动参数有些不一样。为了保障兼容性，我们可以先用bin/mysqld_safe启动，然后ps -ef |grep mysqld, 找到mysqld的启动参数X。再设置你的ide以mysqld X --skip-grant-tables 启动mysqld, 并且设置启动之前不要跑CMake或者build(编译时我们还是不要用ide的好)即可root无密码登陆来调试mysqld。 笔者手里的启动方式是：--basedir=/Users/root1/CLionProjects/mysql-server-5.6.16/mysql-server/mysql-5.6 --datadir=/Users/root1/CLionProjects/mysql-server-5.6.16/mysql-server/mysql-5.6/data --plugin-dir=/Users/root1/CLionProjects/mysql-server-5.6.16/mysql-server/mysql-5.6/lib/plugin --log-error=/Users/root1/CLionProjects/mysql-server-5.6.16/mysql-server/mysql-5.6/data/zhuyuandeMacBook-Pro.local.err --pid-file=/Users/root1/CLionProjects/mysql-server-5.6.16/mysql-server/mysql-5.6/data/zhuyuandeMacBook-Pro.local.pid --skip-grant-tables 
 
+注意看
 mysqld_main->init_server_components->plugin_register_builtin_and_init_core_se里面遍历引擎检查  
 
 `
